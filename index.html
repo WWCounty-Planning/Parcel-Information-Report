@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Walla Walla County Community Development – Parcel Information Report</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Calibri', 'Segoe UI', Arial, sans-serif; }
+    body { font-family: 'Calibri', 'Segoe UI', Arial, sans-serif; background: #f0f2f5; color: #1a1f2e; font-size: 14px; padding-bottom: 48px; }
+    .header { background: #20383C; color: #fff; padding: 6px 32px; display: flex; align-items: center; justify-content: space-between; border-bottom: none; }
+    .header-left { display: flex; align-items: center; gap: 14px; }
+    .header-seal { width: 70px; height: 70px; border: 2px solid #bb3829; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; background: rgba(255,255,255,0.08); }
+    .header-agency { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 2px; text-transform: none; letter-spacing: 0; }
+    .header-title  { font-size: 16px; font-weight: 700; line-height: 1.2; color: #fff; }
+    .header-sub    { font-size: 14px; color: #fff; opacity: .85; margin-top: 3px; }
+    .btn-view { background: #F2EDDC; color: #000; border: 1px solid #869d5c; border-radius: 4px; padding: 9px 20px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Calibri', 'Segoe UI', Arial, sans-serif; display: flex; align-items: center; gap: 7px; flex-shrink: 0; transition: background .15s; -webkit-appearance: none; appearance: none; }
+    .btn-view:hover { background: #DEDAC3; }
+    .page { max-width: 900px; margin: 22px auto; padding: 0 22px; }
+    .two-col { display: table; width: 100%; border-collapse: separate; border-spacing: 0; margin: 0 0 14px; }
+    .two-col-cell { display: table-cell; width: 50%; vertical-align: top; padding-right: 7px; }
+    .two-col-cell + .two-col-cell { padding-right: 0; padding-left: 7px; }
+    .section { background: #fff; border: 1px solid #d1d5de; border-radius: 7px; overflow: hidden; margin-bottom: 14px; }
+    .section-head { background: #20383C; color: #fff; padding: 7px 14px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; }
+    .section-head h2 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: #fff; margin: 0; }
+    .section-head-link { font-size: 10px; font-weight: 700; color: #0000EE; text-decoration: none; white-space: nowrap; background: #fdfbf3; border: 1px solid #869d5c; border-radius: 4px; padding: 3px 8px; }
+    .section-head-link:hover { text-decoration: underline; }
+    .dlist { width: 100%; margin: 0; padding: 0; }
+    .dlist-row { display: flex; border-bottom: 1px solid #eef0f4; }
+    .dlist-row:last-child { border-bottom: none; }
+    .dlist-row:nth-child(even) { background: #fafbfd; }
+    .dlist dt { padding: 6px 14px; font-size: 12.5px; line-height: 1.4; word-break: break-word; color: #000; width: 25%; font-weight: 500; flex-shrink: 0; }
+    .dlist dd { padding: 6px 14px; font-size: 12.5px; line-height: 1.4; word-break: break-word; font-weight: 500; color: #1a1f2e; flex: 1; margin: 0; }
+    .val-blue { color: #0000FF; }
+    .val-link { color: #0000FF; text-decoration: none; font-weight: 500; }
+    .val-link:hover { text-decoration: underline; }
+    .ca-table { width: 100%; border-collapse: collapse; }
+    .ca-table tr { border-bottom: 1px solid #eef0f4; }
+    .ca-table tr:last-child { border-bottom: none; }
+    .ca-table tr:nth-child(even) { background: #fafbfd; }
+    .ca-th { padding: 6px 14px; font-size: 12.5px; line-height: 1.4; word-break: break-word; color: #000; width: 20%; font-weight: 500; text-align: left; vertical-align: middle; }
+    .ca-td { padding: 6px 14px; font-size: 12.5px; line-height: 1.4; word-break: break-word; width: 30%; vertical-align: middle; border-right: 1px solid #eef0f4; }
+    .ca-td:last-child { border-right: none; }
+    .ca-val  { font-weight: 400; font-size: 12.5px; }
+    .ca-yes  { color: #0000FF; }
+    .ca-no   { color: #357802; font-weight: 400; }
+    .ca-text { color: #0000FF; }
+    .disclaimer { border: 1px solid #d1d5de; background: #fdfbf3; border-radius: 7px; padding: 11px 16px; margin-bottom: 16px; font-size: 11.5px; color: #000; line-height: 1.65; }
+    .disclaimer p { margin-bottom: 5px; }
+    .disclaimer p:last-child { margin-bottom: 0; }
+    .footer { max-width: 900px; margin: 0 auto; padding: 10px 22px; font-size: 11px; color: #000; border-top: 1px solid #d1d5de; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .footer a { color: #000; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @page { size: letter; margin: 0.25in; }
+    @media print {
+      .btn-view  { display: none !important; }
+      .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 8px 20px; }
+      body { background: #fff; padding: 0; margin: 0; font-size: 10px; }
+      .page { margin: 0; padding: 4px 8px; max-width: 100%; }
+      .two-col { display: table; width: 100%; border-collapse: separate; border-spacing: 0; margin: 0 0 6px; }
+      .two-col-cell { display: table-cell; width: 50%; vertical-align: top; padding-right: 4px; }
+      .two-col-cell + .two-col-cell { padding-right: 0; padding-left: 4px; }
+      .section { break-inside: avoid; margin-bottom: 6px; border-radius: 3px; }
+      .section-head { padding: 3px 8px; font-size: 8.5px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .dlist dt, .dlist dd, .ca-th, .ca-td { padding: 2px 8px; font-size: 9.5px; }
+      .ca-val { font-size: 9.5px; }
+      .disclaimer { break-inside: avoid; padding: 5px 10px; font-size: 9px; margin-bottom: 4px; }
+      .ca-yes { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .ca-no  { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<header role="banner">
+<div class="header">
+  <div class="header-left">
+    <div class="header-seal">
+      <img src="https://jobs.wsac.org/wp-content/uploads/job-manager-uploads/company_logo/2022/03/Walla-Walla-County-Seal-147x150.jpg" alt="Walla Walla County Seal" style="width:64px;height:65px;object-fit:contain;border-radius:50%;">
+    </div>
+    <div>
+      <div class="header-agency">Walla Walla County</div>
+      <div class="header-title">Community Development</div>
+      <div class="header-sub">Parcel Information Report &nbsp;·&nbsp; <span id="report-date"></span></div>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;">
+    <button id="btn-view" class="btn-view" style="display:none;" onclick="window.open(window.location.href + '&print=1', '_blank');">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      View Report
+    </button>
+    <button id="btn-print" class="btn-view" style="display:none;" onclick="window.print();">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Print / Save PDF
+    </button>
+  </div>
+</div>
+</header>
+
+<main>
+<h1 class="sr-only">Walla Walla County Community Development — Parcel Information Report</h1>
+<div class="page">
+  <div class="two-col" style="font-size:0;">
+    <div class="two-col-cell" style="font-size:14px;"><div class="section">
+      <div class="section-head"><h2>Property Information</h2></div>
+      <dl class="dlist">
+        <div class="dlist-row"><dt>Parcel Number</dt><dd class="val-blue" id="f-geo">—</dd></div>
+        <div class="dlist-row"><dt>Site Address</dt><dd id="f-sit">—</dd></div>
+        <div class="dlist-row"><dt>Owner</dt><dd class="val-blue" id="f-owner">—</dd></div>
+        <div class="dlist-row"><dt>Mailing Address</dt><dd id="f-mail">—</dd></div>
+        <div class="dlist-row"><dt>Legal Description</dt><dd id="f-legal">—</dd></div>
+        <div class="dlist-row"><dt>Area (ac)</dt><dd id="f-acres">—</dd></div>
+        <div class="dlist-row"><dt>Fire District</dt><dd id="f-fire">—</dd></div>
+        <div class="dlist-row"><dt>Plat Book Page</dt><dd id="f-plat">—</dd></div>
+        <div class="dlist-row"><dt>Assessor's Website</dt><dd id="f-link">—</dd></div>
+        <div class="dlist-row"><dt>Well Logs</dt><dd id="f-well">—</dd></div>
+        <div class="dlist-row"><dt>FEMA Flood Map</dt><dd id="f-fema">—</dd></div>
+      </dl>
+    </div></div><!--
+ --><div class="two-col-cell" style="font-size:14px;"><div class="section">
+      <div class="section-head"><h2>Development Regulations</h2></div>
+      <dl class="dlist">
+        <div class="dlist-row"><dt>Zoning</dt><dd class="val-blue" id="f-zoning">—</dd></div>
+        <div class="dlist-row"><dt>Land Use</dt><dd id="f-landuse">—</dd></div>
+        <div class="dlist-row"><dt>Urban Growth Area</dt><dd id="f-uga">—</dd></div>
+        <div class="dlist-row"><dt>Shoreline Designation</dt><dd><a href="https://cms7files.revize.com/wallawallacounty/document_center/commdev/2022%20SMP/!Walla%20Walla%20County%20Shoreline%20Master%20Program%20-%20effective%20October%202023.pdf" target="_blank" class="val-link">2023 Shoreline Master Program (SMP)<span class="sr-only"> (opens in new tab)</span></a><div id="f-shoreline" style="font-weight:400;color:#1a1f2e;"></div></dd></div>
+        <div class="dlist-row"><dt>Designated Mineral Lands</dt><dd><a href="https://library.municode.com/wa/walla_walla_county/codes/code_of_ordinances?nodeId=TIT18EN_CH18.10MIRELAPO" target="_blank" class="val-link">WWCC 18.10 - Mineral Resource Lands<span class="sr-only"> (opens in new tab)</span></a><div id="f-mineral" style="font-weight:400;color:#1a1f2e;"></div></dd></div>
+        <div class="dlist-row"><dt>Seismic Design Class</dt><dd id="f-seismic">—</dd></div>
+        <div class="dlist-row"><dt>Mill Creek Wildfire Protection</dt><dd><a href="https://library.municode.com/wa/walla_walla_county/codes/code_of_ordinances?nodeId=TIT15BUCO_CH15.04BUCO_ARTXMICRWIPR" target="_blank" class="val-link">WWCC 15.04.510 - Mill Creek Wildfire Protection<span class="sr-only"> (opens in new tab)</span></a><div id="f-millcreek" style="font-weight:400;color:#1a1f2e;"></div></dd></div>
+        <div class="dlist-row"><dt>Honey Bee Control Area</dt><dd><a href="https://library.municode.com/wa/walla_walla_county/codes/code_of_ordinances?nodeId=TIT17ZO_CH17.26DESTNI_17.26.020TAMISTAN" target="_blank" class="val-link">WWCC 17.26.020 - Animals<span class="sr-only"> (opens in new tab)</span></a><div id="f-bee" style="font-weight:400;color:#1a1f2e;"></div></dd></div>
+        <div class="dlist-row"><dt>Setbacks</dt><dd id="f-setbacks">—</dd></div>
+        <div class="dlist-row"><dt>Setback Note</dt><dd><a href="https://library.municode.com/wa/walla_walla_county/codes/code_of_ordinances?nodeId=TIT17ZO_CH17.18DESTENDI_17.18.020TADEDIRE" target="_blank" class="val-link">WWCC 17.18.020 - Density and Dimensions<span class="sr-only"> (opens in new tab)</span></a><div id="f-sbn" style="white-space:pre-wrap;line-height:1.6;margin-top:4px;font-weight:400;color:#1a1f2e;"></div></dd></div>
+      </dl>
+    </div></div>
+  </div>
+
+  <!-- Critical Areas -->
+  <div class="section">
+    <div class="section-head">
+      <h2>Critical Areas</h2>
+      <a class="section-head-link" href="https://library.municode.com/wa/walla_walla_county/codes/code_of_ordinances?nodeId=TIT18EN_CH18.08CRARPR" target="_blank">WWCC Chapter 18.08<span class="sr-only"> (opens in new tab)</span></a>
+    </div>
+    <table class="ca-table" role="presentation">
+      <tr>
+        <th class="ca-th" scope="row">Flood Hazard Risk</th><td class="ca-td"><div class="ca-val" id="f-flood">—</div></td>
+        <th class="ca-th" scope="row">Flood Hazard Zone</th><td class="ca-td"><div class="ca-val" id="f-fz">—</div></td>
+      </tr>
+      <tr>
+        <th class="ca-th" scope="row">CARA Moderate Recharge Vulnerability</th><td class="ca-td"><div class="ca-val" id="f-cmr">—</div></td>
+        <th class="ca-th" scope="row">CARA High Recharge Vulnerability</th><td class="ca-td"><div class="ca-val" id="f-chr">—</div></td>
+      </tr>
+      <tr>
+        <th class="ca-th" scope="row">CARA Wellhead Protection</th><td class="ca-td"><div class="ca-val" id="f-cwp">—</div></td>
+        <th class="ca-th" scope="row">Shrubsteppe Habitat</th><td class="ca-td"><div class="ca-val" id="f-csh">—</div></td>
+      </tr>
+      <tr>
+        <th class="ca-th" scope="row">Ferruginous Hawk Habitat</th><td class="ca-td"><div class="ca-val" id="f-chk">—</div></td>
+        <th class="ca-th" scope="row">Wintering Birds of Prey Habitat</th><td class="ca-td"><div class="ca-val" id="f-cwi">—</div></td>
+      </tr>
+      <tr>
+        <th class="ca-th" scope="row">Neotropical Migrant Songbird Habitat</th><td class="ca-td"><div class="ca-val" id="f-cso">—</div></td>
+        <th class="ca-th" scope="row">Slope / Erosion Hazard</th><td class="ca-td"><div class="ca-val" id="f-csl">—</div></td>
+      </tr>
+      <tr>
+        <th class="ca-th" scope="row">Liquefaction</th><td class="ca-td"><div class="ca-val" id="f-cli">—</div></td>
+        <th class="ca-th" scope="row">Faults</th><td class="ca-td"><div class="ca-val" id="f-cflt">—</div></td>
+      </tr>
+      <tr>
+        <th class="ca-th" scope="row">Riparian Buffer</th><td class="ca-td"><div class="ca-val" id="f-rip">—</div></td>
+        <th class="ca-th" scope="row">Wetlands</th><td class="ca-td"><div class="ca-val" id="f-cwe">—</div></td>
+      </tr>
+    </table>
+  </div>
+
+  <section class="disclaimer" aria-labelledby="disclaimer-heading">
+    <h2 id="disclaimer-heading" style="font-size:11px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px;color:#000;font-weight:700;">Disclaimer</h2>
+    <p>This report is generated from GIS data maintained by Walla Walla County Community Development Department and is provided for informational purposes only. The presence of a mapped critical area does not constitute a formal determination. Additional review or information may be required prior to development.</p>
+    <p>Parcels as shown may not reflect legal property boundaries. For information regarding public surveys or plat maps please contact the <a href="https://www.wwcowa.gov/departments/assessor/index.php" target="_blank" style="color:#0000FF;">Walla Walla County Assessor's Office<span class="sr-only"> (opens in new tab)</span></a>.</p>
+    <p><strong style="font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#000;">Other useful links:</strong></p>
+    <p><a href="https://www.wwcowa.gov/government/community_development/new_app_forms.php" target="_blank" style="color:#0000FF;">Building Applications &amp; Forms<span class="sr-only"> (opens in new tab)</span></a>
+    &nbsp;&nbsp;·&nbsp;&nbsp;
+    <a href="https://cms7files.revize.com/wallawallacounty/document_center/commdev/Applications/Guide%20-%20Complete%20Application.pdf" target="_blank" style="color:#0000FF;">Complete Application Guide<span class="sr-only"> (opens in new tab)</span></a>
+    &nbsp;&nbsp;·&nbsp;&nbsp;
+    <a href="https://cms7files.revize.com/wallawallacounty/document_center/commdev/planning/comp%20plan/FINAL%20Walla%20Walla%20County%20Comp%20Plan%20(080519)%20(complete).pdf" target="_blank" style="color:#0000FF;">2019 Comprehensive Plan<span class="sr-only"> (opens in new tab)</span></a></p>
+  </section>
+</div>
+</main>
+
+<footer role="contentinfo">
+<div class="footer">
+  <div>
+    <div>Walla Walla County Community Development Department</div>
+    <div>310 W. Poplar Street, Suite 200 &nbsp;·&nbsp; Walla Walla, WA 99362</div>
+    <div>509-524-2610 &nbsp;·&nbsp; <a href="mailto:commdev@wwcowa.gov">commdev@wwcowa.gov</a></div>
+  </div>
+  <div style="text-align:right;white-space:nowrap;" id="footer-date"></div>
+</div>
+</footer>
+
+<script>
+  var BLANK = '\u2014';
+  var p = new URLSearchParams(window.location.search);
+
+  var URLS = {
+    assessor: 'https://propertysearch.co.walla-walla.wa.us/PropertyAccess/Property.aspx?cid=0&year=2025&prop_id=',
+    platBook: 'https://www.co.walla-walla.wa.us/document_center/GIS/Taxbooks/',
+    wellSearch: 'https://appswr.ecology.wa.gov/wellconstruction/WellReportSearchResults',
+    femaSearch: 'https://msc.fema.gov/portal/search?AddressQuery=',
+    floodChapter: 'https://library.municode.com/wa/walla_walla_county/codes/code_of_ordinances?nodeId=TIT18EN_CH18.12FLPR',
+    faultsStandards: 'https://library.municode.com/wa/walla_walla_county/codes/code_of_ordinances?nodeId=TIT18EN_CH18.08CRARPR_18.08.560PESTPEHA'
+  };
+
+  function get(key) {
+    try {
+      var v = p.get(key);
+      if (!v || v === 'null' || v === 'undefined') return null;
+      var decoded = decodeURIComponent(v.replace(/\+/g, ' ')).trim();
+      return decoded === '' ? null : decoded;
+    } catch(e) {
+      var raw = p.get(key);
+      return (raw && raw !== 'null' && raw !== 'undefined') ? raw.trim() : null;
+    }
+  }
+
+  function set(id, val) {
+    var el = byId(id);
+    if (el) el.textContent = val || BLANK;
+  }
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function clear(el) {
+    while (el.firstChild) el.removeChild(el.firstChild);
+  }
+
+  var criticalAreaLinks = {
+    'f-chr': 'https://www.wwcowa.gov/document_center/commdev/Applications/Checklist%20-%20Critical%20Aquifer%20Recharge%20Areas.html',
+    'f-cmr': 'https://www.wwcowa.gov/document_center/commdev/Applications/Checklist%20-%20Critical%20Aquifer%20Recharge%20Areas.html',
+    'f-cwp': 'https://www.wwcowa.gov/document_center/commdev/Applications/Checklist%20-%20Critical%20Aquifer%20Recharge%20Areas.html',
+    'f-chk': 'https://www.wwcowa.gov/document_center/commdev/Applications/Checklist%20-%20Habitat%20Conservation%20Areas.html',
+    'f-cso': 'https://www.wwcowa.gov/document_center/commdev/Applications/Checklist%20-%20Habitat%20Conservation%20Areas.html',
+    'f-cwi': 'https://www.wwcowa.gov/document_center/commdev/Applications/Checklist%20-%20Habitat%20Conservation%20Areas.html',
+    'f-csh': 'https://www.wwcowa.gov/document_center/commdev/Applications/Checklist%20-%20Habitat%20Conservation%20Areas.html',
+    'f-csl': 'https://www.wwcowa.gov/document_center/commdev/Applications/Checklist%20-%20Geologically%20Hazardous%20Areas.html',
+    'f-cli': 'https://www.wwcowa.gov/document_center/commdev/Applications/Preliminary%20Liquefaction%20Assessment.html',
+    'f-cwe': 'https://www.wwcowa.gov/document_center/commdev/Applications/Checklist%20-%20Wetlands.html',
+    'f-rip': 'https://www.wwcowa.gov/document_center/commdev/Applications/Checklist%20-%20Habitat%20Conservation%20Areas.html'
+  };
+
+  function appendSrOnly(parent) {
+    var span = document.createElement('span');
+    span.className = 'sr-only';
+    span.textContent = ' (opens in new tab)';
+    parent.appendChild(span);
+  }
+
+  function makeLink(url, text, className) {
+    var link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    if (className) link.className = className;
+    link.appendChild(document.createTextNode(text));
+    appendSrOnly(link);
+    return link;
+  }
+
+  function setLink(id, url, text, fallback) {
+    var el = byId(id);
+    if (!el) return;
+    if (!url) {
+      el.textContent = fallback || BLANK;
+      return;
+    }
+    clear(el);
+    el.appendChild(makeLink(url, text, 'val-link'));
+  }
+
+  function makeCriticalAreaLink(url, text) {
+    var link = makeLink(url, text + ' \u2197');
+    link.style.color = '#0000FF';
+    link.style.textDecoration = 'none';
+    link.onmouseover = function() { this.style.textDecoration = 'underline'; };
+    link.onmouseout = function() { this.style.textDecoration = 'none'; };
+    return link;
+  }
+
+  function setCriticalAreaValue(el, val, url, linkText) {
+    clear(el);
+    el.className = 'ca-val ca-yes';
+
+    var valueSpan = document.createElement('span');
+    valueSpan.style.color = '#B72121';
+    valueSpan.textContent = val;
+    el.appendChild(valueSpan);
+
+    if (url) {
+      var dashSpan = document.createElement('span');
+      dashSpan.style.color = '#1a1f2e';
+      dashSpan.textContent = ' \u2013 ';
+      el.appendChild(dashSpan);
+      el.appendChild(makeCriticalAreaLink(url, linkText || 'See Checklist'));
+    }
+  }
+
+  function isNo(val) {
+    return String(val).toUpperCase() === 'NO';
+  }
+
+  function setCriticalArea(id, val, options) {
+    var el = byId(id);
+    if (!el) return;
+
+    options = options || {};
+    var v = val || 'NO';
+    if (isNo(v)) {
+      el.textContent = options.noText || v;
+      el.className = 'ca-val ca-no';
+      return;
+    }
+
+    setCriticalAreaValue(el, v, options.url || criticalAreaLinks[id], options.linkText);
+  }
+
+  function stripCommas(v) {
+    return v.replace(/,/g, '');
+  }
+
+  function buildQuery(params) {
+    var q = new URLSearchParams();
+    params.forEach(function(item) {
+      q.set(item[0], item[1]);
+    });
+    return q.toString();
+  }
+
+  function formatNameAbbrev(name, abbrev) {
+    return (name && abbrev) ? name + '  (' + abbrev + ')' : (name || null);
+  }
+
+  function setMailingAddress() {
+    var mailEl = byId('f-mail');
+    if (!mailEl) return;
+
+    var ad1 = get('ad1'), cty = get('cty'), pst = get('pst'), zip = get('zip');
+    var line2 = '';
+    if (cty) line2 += cty;
+    if (pst) line2 += (line2 ? ', ' : '') + pst;
+    if (zip) line2 += (line2 ? ' ' : '') + zip;
+
+    clear(mailEl);
+    if (ad1 && line2) {
+      mailEl.appendChild(document.createTextNode(ad1));
+      mailEl.appendChild(document.createElement('br'));
+      mailEl.appendChild(document.createTextNode(line2));
+    } else {
+      mailEl.textContent = ad1 || line2 || BLANK;
+    }
+  }
+
+  function setPlatBookPage() {
+    var pbp = get('pbp'), pbl = get('pbl');
+    if (pbp && pbl) {
+      setLink('f-plat', URLS.platBook + pbl, pbp);
+    } else {
+      set('f-plat', pbp);
+    }
+  }
+
+  function setAssessorLink() {
+    var pid = get('lnk');
+    setLink('f-link', pid ? URLS.assessor + pid : null, 'View Property Record');
+  }
+
+  function setWellLogsLink() {
+    var bwl = get('bwl'), bwr = get('bwr'), bwt = get('bwt'), bwb = get('bwb');
+    var bsl = get('bsl'), bsr = get('bsr'), bst = get('bst'), bsb = get('bsb');
+
+    if (bwl && bwr && bwt && bwb && bsl && bsr && bst && bsb) {
+      var wellUrl = URLS.wellSearch + '?' + buildQuery([
+        ['left', stripCommas(bwl)],
+        ['right', stripCommas(bwr)],
+        ['top', stripCommas(bwt)],
+        ['bottom', stripCommas(bwb)],
+        ['selLeft', stripCommas(bsl)],
+        ['selRight', stripCommas(bsr)],
+        ['selTop', stripCommas(bst)],
+        ['selBottom', stripCommas(bsb)],
+        ['search_scope', '1'],
+        ['result_num', '25'],
+        ['sort_order', 'OwnerName'],
+        ['page_index', '0'],
+        ['from', 'WellConstructionMap']
+      ]);
+      setLink('f-well', wellUrl, 'View Well Report');
+    } else {
+      setLink('f-well', null, 'View Well Report');
+    }
+  }
+
+  function setFemaLink() {
+    var femaLon = get('flon') || get('lon');
+    var femaLat = get('flat') || get('lat');
+    var parsedLon = parseFloat(femaLon);
+    var parsedLat = parseFloat(femaLat);
+
+    if (femaLon && femaLat && !isNaN(parsedLon) && !isNaN(parsedLat)) {
+      var femaQuery = parsedLon.toString() + ', ' + parsedLat.toString();
+      setLink('f-fema', URLS.femaSearch + encodeURIComponent(femaQuery), 'View FEMA Flood Map');
+    } else {
+      setLink('f-fema', null, 'View FEMA Flood Map');
+    }
+  }
+
+  function setSetbackNote() {
+    var sbn = get('sbn');
+    if (sbn) {
+      set('f-sbn', sbn.replace(/\s*(\(\d+\))/g, function(match, p1, offset) {
+        return offset === 0 ? p1 : '\n' + p1;
+      }));
+    }
+  }
+
+  function setRiparianBuffer() {
+    var ripName = get('rnn'), ripBuf = get('rbn');
+    var ripEl = byId('f-rip');
+    if (!ripEl) return;
+
+    if (!ripName || isNo(ripName)) {
+      ripEl.textContent = 'NO';
+      ripEl.className = 'ca-val ca-no';
+      return;
+    }
+
+    var ripDisplay = ripName;
+    if (ripBuf && !isNo(ripBuf)) ripDisplay += ' \u2014 ' + ripBuf;
+    setCriticalAreaValue(ripEl, ripDisplay, criticalAreaLinks['f-rip'], 'See Checklist');
+  }
+
+  // ── Dates ──
+  var now = new Date();
+  var dateStr = now.toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+  byId('report-date').textContent = 'Generated ' + dateStr;
+  byId('footer-date').textContent = 'Generated: ' + dateStr;
+
+  // ── Header ──
+  var sit = get('sit');
+  var own = get('own');
+  var geo = get('geo');
+
+  if (geo) {
+    var yyyy = now.getFullYear();
+    var mm = String(now.getMonth() + 1).padStart(2, '0');
+    var dd = String(now.getDate()).padStart(2, '0');
+    document.title = 'WWCCDD Parcel Information Report APN ' + geo + ' ' + yyyy + '.' + mm + '.' + dd;
+  }
+
+  // ── Property Information ──
+  set('f-geo',   geo);
+  set('f-sit',   sit);
+  set('f-owner', own);
+  setMailingAddress();
+  set('f-legal', get('leg'));
+
+  var acr = get('acr');
+  set('f-acres', (acr && !isNaN(parseFloat(acr))) ? parseFloat(acr).toFixed(2) + ' ac' : null);
+  set('f-fire', get('fir'));
+  setPlatBookPage();
+  setAssessorLink();
+  setWellLogsLink();
+  setFemaLink();
+
+  // ── Development Regulations ──
+  set('f-zoning', formatNameAbbrev(get('zon'), get('zab')));
+  set('f-landuse', formatNameAbbrev(get('lu'), get('lab')));
+  set('f-uga', get('uga'));
+  set('f-shoreline', formatNameAbbrev(get('sho'), get('sha')));
+  set('f-mineral', get('mrl'));
+  set('f-seismic', get('smc'));
+  set('f-millcreek', get('mc'));
+  set('f-bee', get('bee'));
+  
+  var sfr = get('sfr'), ssi = get('ssi'), sre = get('sre');
+  var setbackParts = [];
+  if (sfr) setbackParts.push('Front ' + sfr);
+  if (ssi) setbackParts.push('Side ' + ssi);
+  if (sre) setbackParts.push('Rear ' + sre);
+  set('f-setbacks', setbackParts.length ? setbackParts.join('  |  ') : null);
+  
+  setSetbackNote();
+
+  // ── Critical Areas ──
+  [
+    { id: 'f-flood', param: 'cfr', url: URLS.floodChapter, linkText: 'See WWCC Chapter 18.12 Flood Damage Prevention' },
+    { id: 'f-fz',    param: 'cfz', url: URLS.floodChapter, linkText: 'See WWCC Chapter 18.12 Flood Damage Prevention' },
+    { id: 'f-cmr',   param: 'cmr' },
+    { id: 'f-chr',   param: 'chr' },
+    { id: 'f-cwp',   param: 'cwp' },
+    { id: 'f-csh',   param: 'csh' },
+    { id: 'f-chk',   param: 'chk' },
+    { id: 'f-cwi',   param: 'cwi' },
+    { id: 'f-cso',   param: 'cso' },
+    { id: 'f-csl',   param: 'csl' },
+    { id: 'f-cli',   param: 'cli' },
+    { id: 'f-cflt',  param: 'cflt', url: URLS.faultsStandards, linkText: 'See WWCC 18.08.550(D) Seismic Hazard Areas Standards', noText: 'NO' },
+    { id: 'f-rip',   type: 'riparian' },
+    { id: 'f-cwe',   param: 'cwe' }
+  ].forEach(function(area) {
+    if (area.enabled === false) return;
+    if (area.type === 'riparian') {
+      setRiparianBuffer();
+    } else {
+      setCriticalArea(area.id, get(area.param), area);
+    }
+  });
+
+  // ── Show correct button ──
+  try {
+    if (p.get('print') === '1') {
+      byId('btn-print').style.display = 'flex';
+    } else {
+      byId('btn-view').style.display = 'flex';
+    }
+  } catch(e) {
+    var vb = byId('btn-view');
+    if (vb) vb.style.display = 'flex';
+  }
+</script>
+
+</body>
+</html>
