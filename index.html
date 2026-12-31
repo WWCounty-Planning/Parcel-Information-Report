@@ -68,6 +68,28 @@
       .ca-yes { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .ca-no  { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
+
+    /* Two-page printing. Keep the original Letter size and quarter-inch margins. */
+    .print-disclaimer, .print-footer { display: none; }
+    @media print {
+      body {
+        /* Allow a little room for browser rounding within the 10.5in printable height. */
+        --print-sheet-height: 10.45in;
+        --print-header-height: 86px;
+        --print-footer-height: 62px;
+      }
+      .header { height: var(--print-header-height); }
+      .page { padding-bottom: 0; }
+      .first-print-sheet, .second-print-sheet { display: flex; flex-direction: column; }
+      /* The original header and last footer are outside the two sheet wrappers. */
+      .first-print-sheet { min-height: calc(var(--print-sheet-height) - var(--print-header-height) - 4px); }
+      .second-print-sheet { break-before: page; min-height: calc(var(--print-sheet-height) - var(--print-footer-height)); }
+      .dlist-row:nth-child(even), .ca-table tr:nth-child(even), .disclaimer { background: #fff; }
+      .disclaimer { margin-top: auto; }
+      .print-disclaimer { display: block; }
+      .footer { min-height: var(--print-footer-height); break-inside: avoid; }
+      .print-footer { display: flex; margin: 0 -8px; }
+    }
   </style>
 </head>
 <body>
@@ -76,7 +98,7 @@
 <div class="header">
   <div class="header-left">
     <div class="header-seal">
-      <img src="https://jobs.wsac.org/wp-content/uploads/job-manager-uploads/company_logo/2022/03/Walla-Walla-County-Seal-147x150.jpg" alt="Walla Walla County Seal" style="width:64px;height:65px;object-fit:contain;border-radius:50%;">
+      <img src="data:image/jpeg;base64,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" alt="Walla Walla County Seal" style="width:64px;height:65px;object-fit:contain;border-radius:50%;">
     </div>
     <div>
       <div class="header-agency">Walla Walla County</div>
@@ -85,7 +107,7 @@
     </div>
   </div>
   <div style="display:flex;gap:8px;">
-    <button id="btn-view" class="btn-view" style="display:none;" onclick="window.open(window.location.href + '&print=1', '_blank');">
+    <button id="btn-view" class="btn-view" style="display:none;">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
       View Report
     </button>
@@ -100,6 +122,7 @@
 <main>
 <h1 class="sr-only">Walla Walla County Community Development — Parcel Information Report</h1>
 <div class="page">
+<div id="first-print-sheet" class="first-print-sheet">
   <div class="two-col" style="font-size:0;">
     <div class="two-col-cell" style="font-size:14px;"><div class="section">
       <div class="section-head"><h2>Property Information</h2></div>
@@ -109,8 +132,12 @@
         <div class="dlist-row"><dt>Owner</dt><dd class="val-blue" id="f-owner">—</dd></div>
         <div class="dlist-row"><dt>Mailing Address</dt><dd id="f-mail">—</dd></div>
         <div class="dlist-row"><dt>Legal Description</dt><dd id="f-legal">—</dd></div>
-        <div class="dlist-row"><dt>Area (ac)</dt><dd id="f-acres">—</dd></div>
+        <div class="dlist-row"><dt>Parcel Area</dt><dd id="f-acres">—</dd></div>
+        <div class="dlist-row"><dt>Section / Township / Range</dt><dd id="f-str">—</dd></div>
+        <div class="dlist-row"><dt>Census Tract</dt><dd id="f-tract">—</dd></div>
         <div class="dlist-row"><dt>Fire District</dt><dd id="f-fire">—</dd></div>
+        <div class="dlist-row"><dt>School District</dt><dd id="f-school">—</dd></div>
+        <div class="dlist-row"><dt>Voting District</dt><dd id="f-vote">—</dd></div>
         <div class="dlist-row"><dt>Plat Book Page</dt><dd id="f-plat">—</dd></div>
         <div class="dlist-row"><dt>Assessor's Website</dt><dd id="f-link">—</dd></div>
         <div class="dlist-row"><dt>Well Logs</dt><dd id="f-well">—</dd></div>
@@ -128,12 +155,19 @@
         <div class="dlist-row"><dt>Seismic Design Class</dt><dd id="f-seismic">—</dd></div>
         <div class="dlist-row"><dt>Mill Creek Wildfire Protection</dt><dd><a href="https://library.municode.com/wa/walla_walla_county/codes/code_of_ordinances?nodeId=TIT15BUCO_CH15.04BUCO_ARTXMICRWIPR" target="_blank" class="val-link">WWCC 15.04.510 - Mill Creek Wildfire Protection<span class="sr-only"> (opens in new tab)</span></a><div id="f-millcreek" style="font-weight:400;color:#1a1f2e;"></div></dd></div>
         <div class="dlist-row"><dt>Honey Bee Control Area &#x1F41D;</dt><dd><a href="https://library.municode.com/wa/walla_walla_county/codes/code_of_ordinances?nodeId=TIT17ZO_CH17.26DESTNI_17.26.020TAMISTAN" target="_blank" class="val-link">WWCC 17.26.020 - Animals<span class="sr-only"> (opens in new tab)</span></a><div id="f-bee" style="font-weight:400;color:#1a1f2e;"></div></dd></div>
+        <div class="dlist-row"><dt>Right to Farm</dt><dd id="f-rtf">—</dd></div>
+        <div class="dlist-row"><dt>Minimum Lot Size</dt><dd id="f-lot-min">—</dd></div>
+        <div class="dlist-row"><dt>Minimum Lot Width</dt><dd id="f-width-min">—</dd></div>
+        <div class="dlist-row"><dt>Maximum Building Height</dt><dd id="f-height-max">—</dd></div>
         <div class="dlist-row"><dt>Setbacks</dt><dd id="f-setbacks">—</dd></div>
         <div class="dlist-row"><dt>Setback Note</dt><dd><a href="https://library.municode.com/wa/walla_walla_county/codes/code_of_ordinances?nodeId=TIT17ZO_CH17.18DESTENDI_17.18.020TADEDIRE" target="_blank" class="val-link">WWCC 17.18.020 - Density and Dimensions<span class="sr-only"> (opens in new tab)</span></a><div id="f-sbn" style="white-space:pre-wrap;line-height:1.6;margin-top:4px;font-weight:400;color:#1a1f2e;"></div></dd></div>
       </dl>
     </div></div>
   </div>
 
+</div><!-- first-print-sheet -->
+
+<div class="second-print-sheet">
   <!-- Critical Areas -->
   <div class="section">
     <div class="section-head">
@@ -176,13 +210,16 @@
     <h2 id="disclaimer-heading" style="font-size:11px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px;color:#000;font-weight:700;">Disclaimer</h2>
     <p>This report is generated from GIS data maintained by Walla Walla County Community Development Department and is provided for informational purposes only. The presence of a mapped critical area does not constitute a formal determination. Additional review or information may be required prior to development.</p>
     <p>Parcels as shown may not reflect legal property boundaries. For information regarding public surveys or plat maps please contact the <a href="https://www.wwcowa.gov/departments/assessor/index.php" target="_blank" style="color:#0000FF;">Walla Walla County Assessor's Office<span class="sr-only"> (opens in new tab)</span></a>.</p>
+    <div class="useful-links">
     <p><strong style="font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#000;">Other useful links:</strong></p>
     <p><a href="https://www.wwcowa.gov/government/community_development/new_app_forms.php" target="_blank" style="color:#0000FF;">Building Applications &amp; Forms<span class="sr-only"> (opens in new tab)</span></a>
     &nbsp;&nbsp;·&nbsp;&nbsp;
     <a href="https://cms7files.revize.com/wallawallacounty/document_center/commdev/Applications/Guide%20-%20Complete%20Application.pdf" target="_blank" style="color:#0000FF;">Complete Application Guide<span class="sr-only"> (opens in new tab)</span></a>
     &nbsp;&nbsp;·&nbsp;&nbsp;
     <a href="https://cms7files.revize.com/wallawallacounty/document_center/commdev/planning/comp%20plan/FINAL%20Walla%20Walla%20County%20Comp%20Plan%20(080519)%20(complete).pdf" target="_blank" style="color:#0000FF;">2019 Comprehensive Plan<span class="sr-only"> (opens in new tab)</span></a></p>
+    </div><!-- useful-links -->
   </section>
+</div><!-- second-print-sheet -->
 </div>
 </main>
 
@@ -465,7 +502,10 @@
   set('f-legal', get('leg'));
 
   var acr = get('acr');
-  set('f-acres', (acr && !isNaN(parseFloat(acr))) ? parseFloat(acr).toFixed(2) + ' ac' : null);
+  var acres = parseFloat(stripCommas(acr || ''));
+  set('f-acres', Number.isFinite(acres)
+    ? acres.toFixed(2) + ' ac (' + Math.round(acres * 43560).toLocaleString('en-US') + ' sq ft)'
+    : null);
   set('f-fire', get('fir'));
   setPlatBookPage();
   setAssessorLink();
@@ -527,6 +567,39 @@
     var vb = byId('btn-view');
     if (vb) vb.style.display = 'flex';
   }
+
+  // Additional parcel fields supplied by the Embed widget.
+  set('f-str', get('str'));
+  set('f-tract', get('tract'));
+  set('f-school', get('school'));
+  set('f-vote', get('vote'));
+  set('f-rtf', get('rtf'));
+  set('f-lot-min', get('lotmin'));
+  set('f-width-min', get('widthmin'));
+  set('f-height-max', get('heightmax'));
+
+  // View Report opens the same parcel, even when the URL has no query or has a fragment.
+  byId('btn-view').addEventListener('click', function() {
+    var printUrl = new URL(window.location.href);
+    printUrl.searchParams.set('print', '1');
+    window.open(printUrl.href, '_blank', 'noopener');
+  });
+
+  // Repeat the existing disclaimer and dated footer on page one only when printing.
+  (function addPrintFooter() {
+    var firstSheet = byId('first-print-sheet');
+    var disclaimer = byId('disclaimer-heading').closest('section').cloneNode(true);
+    disclaimer.classList.add('print-disclaimer');
+    disclaimer.querySelector('h2').id = 'print-disclaimer-heading';
+    disclaimer.setAttribute('aria-labelledby', 'print-disclaimer-heading');
+    disclaimer.querySelector('.useful-links').remove();
+    firstSheet.appendChild(disclaimer);
+
+    var footer = byId('footer-date').closest('.footer').cloneNode(true);
+    footer.classList.add('print-footer');
+    footer.querySelector('#footer-date').removeAttribute('id');
+    firstSheet.appendChild(footer);
+  })();
 </script>
 
 </body>
